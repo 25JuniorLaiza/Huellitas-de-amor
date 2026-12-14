@@ -629,7 +629,7 @@
         <img id="photo" alt="Foto grupal de la promoción Huellitas de Amor" hidden>
       </figure>
 
-      <a class="btn" id="dl" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+      <a class="btn" id="dl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3v12m-5-5l5 5 5-5M4 21h16" />
         </svg>Descargar nuestro video</a>
@@ -701,8 +701,7 @@
     const CONFIG = {
       promotionName: "Huellitas de Amor",
       promotionYear: 2026,
-      videoUrl: "./Huellitas de amor.mp4",
-      downloadFileName: "Huellitas-de-Amor-2026.mp4",
+      videoUrl: "https://drive.google.com/uc?export=download&id=1hMLdGezOkLpaWlQXGkvlsrO92xeEzi4W",
       groupPhotoUrl: "./Huellitas de Amor_ Retrato Escolar Pixar.png",
       statusPhotoUrl: "./Promoción 2026_ Huellitas de amor.jpg",
       statusFileName: "Promoción 2026_ Huellitas de amor.jpg",
@@ -800,20 +799,13 @@
 
     /* Descarga nativa del video: sin cargarlo en memoria */
     const dl = $("dl");
-    const videoURL = new URL(CONFIG.videoUrl, location.href);
-    const external = videoURL.origin !== location.origin;
-    dl.href = videoURL.href; dl.download = CONFIG.downloadFileName;
-    if (external) { dl.target = "_blank"; dl.rel = "noopener"; }
-    let locked = false, missing = false;
-    if (!external && location.protocol.startsWith("http")) {
-      fetch(videoURL, { method: "HEAD" }).then(r => missing = r.status === 404).catch(() => { });
-    }
+    dl.href = CONFIG.videoUrl;
+    let locked = false;
     dl.addEventListener("click", e => {
       if (locked) { e.preventDefault(); return; }
-      if (missing) { e.preventDefault(); toast("El video aún no está disponible. Vuelve a intentarlo más tarde."); return; }
       locked = true; setTimeout(() => locked = false, 4000);
       boing(dl); confetti(dl);
-      toast("Tu recuerdo está en camino", "Si no se descarga, abre el video aquí", videoURL.href);
+      toast("Tu recuerdo está en camino", "Si no se descarga, abre el video aquí", dl.href);
     });
 
     /* Compartir: el archivo se prepara antes del toque */
