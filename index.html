@@ -643,7 +643,7 @@
           <svg class="mini sway" viewBox="0 0 100 90" aria-hidden="true">
             <use href="#heart" />
           </svg>
-          <button class="btn" id="share" disabled><svg viewBox="0 0 32 32" aria-hidden="true">
+          <button class="btn" id="share"><svg viewBox="0 0 32 32" aria-hidden="true">
               <path d="M3 29l2-7A13.5 13.5 0 1 1 10 27z" fill="none" stroke="currentColor" stroke-width="2.6"
                 stroke-linejoin="round" />
               <path d="M11 9c1-1 2-1 3 0l2 4-2 2c2 4 3 5 7 7l2-2 4 2c0 3-3 4-5 4C15 25 7 17 9 12z"
@@ -686,9 +686,9 @@
   <div id="toast" role="status" aria-live="polite"></div>
   <dialog id="modal" aria-labelledby="mt">
     <h2 id="mt">¡Comparte nuestro recuerdo!</h2>
-    <p>Guarda la fotografía y compártela en tu estado de WhatsApp</p>
+    <a id="openPhoto" target="_blank" rel="noopener"><img id="preview" style="width:100%;max-height:32vh;object-fit:contain" alt="Abrir fotografía de Promoción 2026"></a>
     <ol>
-      <li>Toca “Guardar fotografía”.</li>
+      <li>Toca “Guardar fotografía” o mantén presionada la imagen para guardarla.</li>
       <li>Abre WhatsApp y entra a Novedades (Estados).</li>
       <li>Toca “Mi estado”, elige la foto y envíala.</li>
     </ol>
@@ -818,36 +818,35 @@
       if (!b.type.startsWith("image/")) throw new Error("No es imagen");
       return new File([b], CONFIG.statusFileName, { type: b.type });
     }
-    (async () => {
-      for (const url of [CONFIG.statusPhotoUrl, CONFIG.groupPhotoUrl].filter(Boolean)) {
-        try {
-          file = await load(url);
-          save.href = URL.createObjectURL(file);
-          break;
-        } catch (e) { save.href = url; }
-      }
-      save.download = CONFIG.statusFileName;
-      share.disabled = false;
-    })();
+    save.href = $("openPhoto").href = $("preview").src = CONFIG.statusPhotoUrl;
+    save.download = CONFIG.statusFileName;
+    if (navigator.share) {
+      load(CONFIG.statusPhotoUrl).then(photo => { file = photo; }).catch(() => {
+        // La vista previa y la descarga directa siguen disponibles.
+      });
+    }
 
     function openModal() {
       if (modal.showModal) modal.showModal();
       else toast("Guarda la foto y súbela a “Mi estado”.", "Abrir la fotografía", save.href);
     }
-    share.addEventListener("click", () => {
+    share.addEventListener("click", async () => {
       if (sharing) return;
       boing(share); confetti(share);
       const r = share.getBoundingClientRect(); hearts(r.x + r.width / 2, r.y);
-      if (!file || !navigator.share || !navigator.canShare?.({ files: [file] })) return openModal();
+      if (!file) return openModal();
       sharing = true;
-      navigator.share({ files: [file] })
-        .catch(e => { if (e.name !== "AbortError") openModal(); })
-        .finally(() => sharing = false);
+      try {
+        const data = { files: [file] };
+        if (navigator.canShare && !navigator.canShare(data)) return openModal();
+        await navigator.share(data);
+      } catch {
+        openModal();
+      } finally {
+        sharing = false;
+      }
     });
     $("close").onclick = () => modal.close();
-    save.addEventListener("click", e => {
-      if (!file) { e.preventDefault(); toast("La fotografía aún no está disponible."); }
-    });
 
     /* Aparición al desplazar y profundidad sutil */
     if ("IntersectionObserver" in window) {
