@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Huellitas de Amor · Promoción 2026</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap">
+  <style>
+    :root {
+      --y: #FFD166;
+      --r: #FF6B8A;
+      --c: #79C9FF;
+      --g: #85DBA5;
+      --m: #AB91F5;
+      --o: #FF9F43;
+      --p: #FFF8E8;
+      --t: #293451
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0
+    }
+
+    body {
+      font-family: Fredoka, "Baloo 2", Nunito, ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+      color: var(--t);
+      background: var(--c);
+      background-image: radial-gradient(#fff8 2px, transparent 3px);
+      background-size: 26px 26px;
+      overflow-x: hidden;
+      padding: env(safe-area-inset-top) 12px calc(24px + env(safe-area-inset-bottom))
+    }
+
+    main {
+      max-width: 520px;
+      margin: auto;
+      position: relative;
+      z-index: 1
+    }
+
+    .sky,
+    .ground {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      max-width: 520px;
+      margin: auto;
+      position: relative;
+      z-index: 2
+    }
+
+    .sky {
+      padding: 14px 4px 0
+    }
+
+    .d {
+      background: none;
+      border: 0;
+      padding: 4px;
+      cursor: pointer;
+      width: clamp(58px, 19vw, 94px);
+      color: var(--t)
+    }
+
+    .d svg,
+    .bg svg {
+      width: 100%;
+      display: block;
+      overflow: visible
+    }
+
+    .float {
+      animation: float 5s ease-in-out infinite
+    }
+
+    .spin {
+      animation: spin 18s linear infinite
+    }
+
+    .sway {
+      animation: sway 4s ease-in-out infinite;
+      transform-origin: 50% 90%
+    }
+
+    .drift {
+      animation: drift 9s ease-in-out infinite alternate
+    }
+
+    .d:active svg,
+    .poke svg {
+      animation: poke .6s
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden
+    }
+
+    .bg svg {
+      position: absolute;
+      width: 110px
+    }
+
+    .card {
+      background: var(--p);
+      background-image: repeating-linear-gradient(8deg, #0000 0 5px, #c9a86a12 5px 6px);
+      border: 4px solid var(--t);
+      border-radius: 38px 22px 46px 26px/28px 44px 24px 40px;
+      box-shadow: 9px 11px 0 var(--m);
+      padding: 30px clamp(14px, 5vw, 34px);
+      margin: 22px 0;
+      text-align: center;
+      position: relative
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--y);
+      padding: 6px 20px;
+      border: 3px dashed var(--t);
+      transform: rotate(-4deg);
+      font-weight: 700
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 14.5vw, 4.8rem);
+      line-height: .98;
+      margin: 18px 0 14px
+    }
+
+    h1 .w {
+      display: block;
+      white-space: nowrap
+    }
+
+    h1 i {
+      display: inline-block;
+      font-style: normal;
+      font-weight: 700;
+      color: var(--k);
+      -webkit-text-stroke: 2px var(--t);
+      paint-order: stroke fill;
+      text-shadow: 3px 4px 0 var(--t);
+      transform: rotate(var(--a));
+      animation: pop .6s var(--d) backwards cubic-bezier(.3, 1.7, .5, 1)
+    }
+
+    .msg {
+      font-size: 1.12rem;
+      line-height: 1.45;
+      max-width: 32ch;
+      margin: auto
+    }
+
+    figure {
+      margin: 24px auto;
+      background: #fff;
+      padding: 10px 10px 14px;
+      border-radius: 8px;
+      transform: rotate(1.6deg);
+      box-shadow: 0 6px 14px #29345133;
+      position: relative
+    }
+
+    figure:before {
+      content: "";
+      position: absolute;
+      width: 90px;
+      height: 24px;
+      background: #ff9f43bb;
+      top: -11px;
+      left: 36%;
+      transform: rotate(-5deg)
+    }
+
+    figure img,
+    figure svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      object-fit: contain
+    }
+
+    .btn {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 68px;
+      padding: 12px 16px;
+      border: 4px solid var(--t);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: clamp(1.05rem, 5vw, 1.35rem);
+      line-height: 1.15;
+      color: var(--t);
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 0 var(--t), 0 14px 18px #29345133;
+      transition: transform .1s, box-shadow .1s
+    }
+
+    .btn svg {
+      width: 34px;
+      height: 34px;
+      flex: none
+    }
+
+    .btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 2px 0 var(--t)
+    }
+
+    .boing {
+      animation: boing .6s
+    }
+
+    #dl {
+      background: var(--r);
+      border-radius: 40px 28px 44px 30px;
+      font-size: clamp(1.2rem, 6vw, 1.6rem);
+      min-height: 80px
+    }
+
+    #share {
+      background: #25D366;
+      border-radius: 24px 40px 28px 42px
+    }
+
+    #share[disabled] {
+      opacity: .65;
+      cursor: wait
+    }
+
+    .note {
+      margin: 18px 0 26px
+    }
+
+    .wa {
+      position: relative;
+      margin-top: 8px
+    }
+
+    .wa .mini {
+      position: absolute;
+      width: 30px;
+      top: -18px;
+      left: -8px;
+      pointer-events: none
+    }
+
+    .wa .mini+.mini {
+      left: auto;
+      right: -8px;
+      top: 42px
+    }
+
+    a.alt {
+      color: var(--t);
+      font-weight: 700
+    }
+
+    footer {
+      border-top: 4px dotted var(--o);
+      padding-top: 18px;
+      line-height: 1.5
+    }
+
+    .contact {
+      width: fit-content;
+      max-width: 100%;
+      margin: 18px auto 8px;
+      background: #25D366;
+      border-radius: 24px 40px 28px 42px
+    }
+
+    .rv {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: .7s
+    }
+
+    .rv.on {
+      opacity: 1;
+      transform: none
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    :focus-visible {
+      outline: 4px dashed var(--t);
+      outline-offset: 5px
+    }
+
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9;
+      pointer-events: none;
+      background: var(--p);
+      animation: out .4s 1.5s forwards
+    }
+
+    #intro svg {
+      position: absolute;
+      width: 38vmin;
+      animation: hand .3s var(--d) backwards, out .25s var(--e) forwards
+    }
+
+    #fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 8
+    }
+
+    .heart {
+      position: fixed;
+      width: 26px;
+      z-index: 8;
+      pointer-events: none;
+      animation: rise 1s forwards
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translate(-50%, 200%);
+      visibility: hidden;
+      width: min(92vw, 400px);
+      background: var(--t);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 22px;
+      text-align: center;
+      z-index: 7;
+      transition: .4s
+    }
+
+    #toast.on {
+      transform: translate(-50%, 0);
+      visibility: visible
+    }
+
+    #toast a {
+      color: var(--y)
+    }
+
+    dialog {
+      margin: auto;
+      width: min(92vw, 400px);
+      max-height: 90vh;
+      background: var(--p);
+      color: var(--t);
+      border: 5px solid var(--o);
+      border-radius: 36px 24px 40px 28px;
+      padding: 24px;
+      text-align: center
+    }
+
+    dialog[open] {
+      animation: pop .5s
+    }
+
+    dialog::backdrop {
+      background: #293451aa
+    }
+
+    dialog ol {
+      text-align: left;
+      margin: 18px 0;
+      padding-left: 22px;
+      line-height: 1.5
+    }
+
+    #save {
+      background: var(--y);
+      border-radius: 28px
+    }
+
+    #close {
+      background: none;
+      border: 0;
+      font: inherit;
+      text-decoration: underline;
+      padding: 12px;
+      color: var(--t)
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-10px)
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    @keyframes sway {
+
+      0%,
+      100% {
+        transform: rotate(-7deg)
+      }
+
+      50% {
+        transform: rotate(7deg)
+      }
+    }
+
+    @keyframes drift {
+      to {
+        transform: translate(28px, -8px)
+      }
+    }
+
+    @keyframes fly {
+      50% {
+        transform: translate(40vw, -50px) rotate(-12deg)
+      }
+    }
+
+    @keyframes poke {
+      40% {
+        transform: scale(1.25) rotate(12deg)
+      }
+    }
+
+    @keyframes boing {
+      30% {
+        transform: scale(1.08, .88)
+      }
+
+      55% {
+        transform: scale(.94, 1.08)
+      }
+
+      75% {
+        transform: scale(1.03, .97)
+      }
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: scale(.2) translateY(30px)
+      }
+    }
+
+    @keyframes hand {
+      from {
+        opacity: 0;
+        transform: scale(2)
+      }
+    }
+
+    @keyframes out {
+      to {
+        opacity: 0;
+        visibility: hidden
+      }
+    }
+
+    @keyframes rise {
+      to {
+        opacity: 0;
+        transform: translateY(-90px) scale(1.4)
+      }
+    }
+
+    @media(min-width:900px) {
+      .bg svg {
+        width: 170px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *:before {
+        animation: none !important;
+        transition: none !important
+      }
+
+      #intro,
+      #fx,
+      .heart {
+        display: none
+      }
+
+      .rv {
+        opacity: 1;
+        transform: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="hand" viewBox="0 0 100 110">
+      <g fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-width="14">
+        <ellipse cx="52" cy="76" rx="22" ry="23" stroke="none" />
+        <path d="M34 76L12 57M39 62L28 25M51 58V14M64 62L74 24M70 75L91 49" />
+      </g>
+    </symbol>
+    <symbol id="star" viewBox="0 0 100 100">
+      <path d="M50 5l13 28 31 4-23 22 6 32-27-16-28 16 7-32L6 37l31-4z" fill="#FFD166" stroke="#293451" stroke-width="4"
+        stroke-linejoin="round" />
+      <path d="M40 47v4M60 47v4M40 61q10 10 20 0" fill="none" stroke="#293451" stroke-width="5"
+        stroke-linecap="round" />
+    </symbol>
+    <symbol id="cloud" viewBox="0 0 120 70">
+      <path d="M25 62C0 62 3 30 27 33 28 3 72 0 78 25c28-12 49 37 14 37z" fill="#fff" stroke="#293451"
+        stroke-width="3" />
+      <path d="M45 40v3M70 40v3M50 50q8 7 16 0" fill="none" stroke="#293451" stroke-width="4" stroke-linecap="round" />
+    </symbol>
+    <symbol id="rain" viewBox="0 0 120 70">
+      <g fill="none" stroke-width="11" stroke-linecap="round">
+        <path stroke="#FF6B8A" d="M8 66C10-3 110-3 112 66" />
+        <path stroke="#FF9F43" d="M20 66c2-52 78-52 80 0" />
+        <path stroke="#FFD166" d="M32 66c2-35 54-35 56 0" />
+        <path stroke="#85DBA5" d="M44 66c2-19 30-19 32 0" />
+      </g>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 100 90">
+      <path d="M50 84C-20 42 18-18 50 22 82-18 120 42 50 84z" fill="#FF6B8A" stroke="#293451" stroke-width="4" />
+    </symbol>
+    <symbol id="plane" viewBox="0 0 100 70">
+      <path d="M5 32L96 5 66 64 45 45z" fill="#fff" stroke="#293451" stroke-width="4" stroke-linejoin="round" />
+      <path d="M45 45L96 5 30 40l5 23z" fill="#AB91F5" stroke="#293451" stroke-width="4" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="cap" viewBox="0 0 100 80">
+      <path d="M25 37v24q25 18 50 0V37" fill="#AB91F5" stroke="#293451" stroke-width="4" />
+      <path d="M50 8l47 22-47 22L3 30z" fill="#293451" />
+      <path d="M50 30l34 8v27" fill="none" stroke="#FFD166" stroke-width="6" stroke-linecap="round" />
+    </symbol>
+    <symbol id="pen" viewBox="0 0 60 120">
+      <g stroke="#293451" stroke-width="3" stroke-linejoin="round">
+        <path d="M8 30h18v84H8z" fill="#FF9F43" />
+        <path d="M8 30L17 6l9 24z" fill="#FFF8E8" />
+        <path d="M34 34h18v80H34z" fill="#85DBA5" />
+        <path d="M36 34l7-22 7 22zM34 50h18M34 96h18" fill="#FF6B8A" />
+      </g>
+    </symbol>
+    <symbol id="flower" viewBox="0 0 100 100">
+      <g fill="#FF6B8A" stroke="#293451" stroke-width="3">
+        <circle cx="50" cy="23" r="19" />
+        <circle cx="76" cy="42" r="19" />
+        <circle cx="66" cy="73" r="19" />
+        <circle cx="34" cy="73" r="19" />
+        <circle cx="24" cy="42" r="19" />
+        <circle cx="50" cy="51" r="20" fill="#FFD166" />
+      </g>
+      <path d="M42 46v3M58 46v3M41 57q9 9 18 0" fill="none" stroke="#293451" stroke-width="4" stroke-linecap="round" />
+    </symbol>
+    <symbol id="swirl" viewBox="0 0 100 100">
+      <path d="M50 50c8-8 18 6 6 13-16 9-31-13-17-27 18-18 46 2 37 27-11 31-58 29-65-4M5 92q20-12 38 0t50-3" fill="none"
+        stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+    </symbol>
+    <symbol id="shape" viewBox="0 0 100 100">
+      <path d="M20 12l66 9-11 34 17 30-58 8L8 58z" fill="currentColor" />
+    </symbol>
+  </svg>
+
+  <div id="intro" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="bg" aria-hidden="true">
+    <svg viewBox="0 0 100 100" style="left:3%;top:24%;color:#FF9F43">
+      <use href="#shape" />
+    </svg>
+    <svg viewBox="0 0 100 110" style="left:10%;top:52%;color:#AB91F5;rotate:-18deg">
+      <use href="#hand" />
+    </svg>
+    <svg viewBox="0 0 100 100" style="right:6%;top:18%;color:#FFF8E8">
+      <use href="#swirl" />
+    </svg>
+    <svg viewBox="0 0 100 110" style="right:9%;top:60%;color:#FF6B8A;rotate:22deg">
+      <use href="#hand" />
+    </svg>
+    <svg viewBox="0 0 100 70" style="left:0;top:80%;animation:fly 16s ease-in-out infinite">
+      <use href="#plane" />
+    </svg>
+  </div>
+
+  <div class="sky">
+    <button class="d drift" aria-label="Jugar con la nube"><svg viewBox="0 0 120 70">
+        <use href="#cloud" />
+      </svg></button>
+    <button class="d sway" aria-label="Jugar con el arcoíris"><svg viewBox="0 0 120 70">
+        <use href="#rain" />
+      </svg></button>
+    <button class="d spin" aria-label="Jugar con la estrella"><svg viewBox="0 0 100 100">
+        <use href="#star" />
+      </svg></button>
+    <button class="d float" aria-label="Jugar con el avión de papel"><svg viewBox="0 0 100 70">
+        <use href="#plane" />
+      </svg></button>
+  </div>
+
+  <main>
+    <article class="card">
+      <p class="tag">PROMOCIÓN <span id="year">2026</span></p>
+      <h1 id="title">Huellitas de Amor</h1>
+      <p class="msg" id="msg"></p>
+      <figure>
+        <svg id="ph" viewBox="0 0 300 190" role="img" aria-label="Dibujo de manitos: aquí irá la foto del grupo">
+          <rect width="300" height="190" fill="#79C9FF" />
+          <path d="M0 145q80-45 160-5t140-10v60H0z" fill="#85DBA5" />
+          <use href="#hand" x="35" y="55" width="75" height="82" color="#FF6B8A" />
+          <use href="#hand" x="112" y="32" width="85" height="94" color="#FFD166" />
+          <use href="#hand" x="200" y="60" width="70" height="77" color="#AB91F5" /><text x="150" y="172"
+            text-anchor="middle" font-size="18" fill="#293451" font-weight="700">¡Aquí estamos!</text>
+        </svg>
+        <img id="photo" alt="Foto grupal de la promoción Huellitas de Amor" hidden>
+      </figure>
+
+      <a class="btn" id="dl" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12m-5-5l5 5 5-5M4 21h16" />
+        </svg>Descargar nuestro video</a>
+      <p class="note" id="dlNote"></p>
+
+      <div class="rv">
+        <div class="wa">
+          <svg class="mini float" viewBox="0 0 100 100" aria-hidden="true">
+            <use href="#star" />
+          </svg>
+          <svg class="mini sway" viewBox="0 0 100 90" aria-hidden="true">
+            <use href="#heart" />
+          </svg>
+          <button class="btn" id="share" disabled><svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M3 29l2-7A13.5 13.5 0 1 1 10 27z" fill="none" stroke="currentColor" stroke-width="2.6"
+                stroke-linejoin="round" />
+              <path d="M11 9c1-1 2-1 3 0l2 4-2 2c2 4 3 5 7 7l2-2 4 2c0 3-3 4-5 4C15 25 7 17 9 12z"
+                fill="currentColor" />
+            </svg>Compartir en mi estado de WhatsApp</button>
+        </div>
+        <p class="note" id="shareNote"></p>
+      </div>
+      <footer class="rv">
+        <p id="bye"></p>
+        <p><b id="sign"></b></p>
+        <a class="btn contact" href="https://wa.me/51925195642">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M3 29l2-7A13.5 13.5 0 1 1 10 27z" fill="none" stroke="currentColor" stroke-width="2.6"
+              stroke-linejoin="round" />
+            <path d="M11 9c1-1 2-1 3 0l2 4-2 2c2 4 3 5 7 7l2-2 4 2c0 3-3 4-5 4C15 25 7 17 9 12z"
+              fill="currentColor" />
+          </svg>
+          <span>Contratos por WhatsApp<br>925 195 642</span>
+        </a>
+      </footer>
+    </article>
+  </main>
+
+  <div class="ground">
+    <button class="d sway" aria-label="Jugar con los crayones"><svg viewBox="0 0 60 120" style="height:90px">
+        <use href="#pen" />
+      </svg></button>
+    <button class="d float" aria-label="Jugar con la flor"><svg viewBox="0 0 100 100">
+        <use href="#flower" />
+      </svg></button>
+    <button class="d sway" aria-label="Jugar con el birrete"><svg viewBox="0 0 100 80">
+        <use href="#cap" />
+      </svg></button>
+    <button class="d float" aria-label="Jugar con el corazón"><svg viewBox="0 0 100 90">
+        <use href="#heart" />
+      </svg></button>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="modal" aria-labelledby="mt">
+    <h2 id="mt">¡Comparte nuestro recuerdo!</h2>
+    <p>Guarda la fotografía y compártela en tu estado de WhatsApp</p>
+    <ol>
+      <li>Toca “Guardar fotografía”.</li>
+      <li>Abre WhatsApp y entra a Novedades (Estados).</li>
+      <li>Toca “Mi estado”, elige la foto y envíala.</li>
+    </ol>
+    <p><small>Si abriste esta página dentro de otra app y no se guarda, ábrela en Chrome o Safari.</small></p><br>
+    <a class="btn" id="save" download>Guardar fotografía</a>
+    <button id="close">Cerrar</button>
+  </dialog>
+
+  <script>
+    const CONFIG = {
+      promotionName: "Huellitas de Amor",
+      promotionYear: 2026,
+      videoUrl: "./Huellitas de amor.mp4",
+      downloadFileName: "Huellitas-de-Amor-2026.mp4",
+      groupPhotoUrl: "./Huellitas de Amor_ Retrato Escolar Pixar.png",
+      statusPhotoUrl: "./Promoción 2026_ Huellitas de amor.jpg",
+      statusFileName: "Promoción 2026_ Huellitas de amor.jpg",
+      message: "Pequeñas huellas, grandes sueños y recuerdos que vivirán para siempre en nuestros corazones.",
+      downloadNote: "Un recuerdo para guardar y volver a sonreír.",
+      shareNote: "¡Comparte con orgullo este hermoso recuerdo!",
+      footer: "Hoy dejamos pequeñas huellas, mañana conquistaremos grandes sueños.",
+      signature: "Hecho con amor · Promoción 2026"
+    };
+
+    const $ = id => document.getElementById(id);
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const COLORS = ["#FF6B8A", "#FFD166", "#79C9FF", "#85DBA5", "#AB91F5", "#FF9F43"];
+
+    /* Textos */
+    $("year").textContent = CONFIG.promotionYear;
+    $("msg").textContent = "“" + CONFIG.message + "”";
+    $("dlNote").textContent = CONFIG.downloadNote;
+    $("shareNote").textContent = CONFIG.shareNote;
+    $("bye").textContent = "“" + CONFIG.footer + "”";
+    $("sign").textContent = CONFIG.signature;
+    document.title = CONFIG.promotionName + " · Promoción " + CONFIG.promotionYear;
+
+    /* Título letra por letra */
+    const h1 = $("title"), words = CONFIG.promotionName.toUpperCase().split(" ");
+    h1.setAttribute("aria-label", CONFIG.promotionName);
+    h1.textContent = "";
+    let n = 0;
+    const lines = words.length > 2 ? [words[0], words.slice(1).join(" ")] : words;
+    lines.forEach(line => {
+      const s = document.createElement("span"); s.className = "w"; s.setAttribute("aria-hidden", "true");
+      [...line].forEach(ch => {
+        const i = document.createElement("i"); i.textContent = ch === " " ? "\u00a0" : ch;
+        i.style.cssText = `--k:${COLORS[n % 6]};--a:${[-6, 4, -2, 6][n % 4]}deg;--d:${(calm ? 0 : 1.4) + n * .06}s`;
+        s.append(i); n++;
+      });
+      h1.append(s);
+    });
+
+    /* Bienvenida: se va antes de los 2 s */
+    for (let k = 0; k < 14; k++) {
+      $("intro").insertAdjacentHTML("beforeend", `<svg viewBox="0 0 100 110" style="left:${(k % 3) * 34 - 4}%;top:${Math.floor(k / 3) * 20 - 3}%;color:${COLORS[k % 6]};rotate:${(k * 47) % 60 - 30}deg;--d:${k * .05}s;--e:${1.15 + k * .03}s"><use href="#hand"/></svg>`);
+    }
+    setTimeout(() => $("intro").remove(), 1950);
+
+    /* Foto visible */
+    const img = $("photo");
+    img.onload = () => { img.hidden = false; $("ph").style.display = "none"; };
+    if (CONFIG.groupPhotoUrl) img.src = CONFIG.groupPhotoUrl;
+
+    /* Confeti y corazones */
+    const cv = $("fx"), cx = cv.getContext("2d");
+    let bits = [], running = false;
+    function confetti(el) {
+      if (calm) return;
+      cv.width = innerWidth; cv.height = innerHeight;
+      const r = el.getBoundingClientRect();
+      for (let i = 0; i < 90; i++) bits.push({ x: r.x + r.width / 2, y: r.y, vx: (Math.random() - .5) * 13, vy: -Math.random() * 13 - 3, a: Math.random() * 6, c: COLORS[i % 6], life: 90 });
+      if (!running) { running = true; requestAnimationFrame(draw); }
+    }
+    function draw() {
+      cx.clearRect(0, 0, cv.width, cv.height);
+      bits = bits.filter(b => b.life-- > 0);
+      bits.forEach(b => {
+        b.x += b.vx; b.y += b.vy; b.vy += .35; b.vx *= .98; b.a += .2;
+        cx.save(); cx.translate(b.x, b.y); cx.rotate(b.a); cx.fillStyle = b.c; cx.fillRect(-5, -3, 10, 6); cx.restore();
+      });
+      if (bits.length) requestAnimationFrame(draw); else running = false;
+    }
+    function hearts(x, y) {
+      if (calm) return;
+      for (let i = 0; i < 3; i++) {
+        const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        s.setAttribute("viewBox", "0 0 100 90"); s.setAttribute("class", "heart"); s.innerHTML = '<use href="#heart"/>';
+        s.style.left = x + (i - 1) * 28 - 13 + "px"; s.style.top = y - 20 + "px";
+        document.body.append(s); setTimeout(() => s.remove(), 1000);
+      }
+    }
+    document.querySelectorAll(".d, figure, .tag").forEach(el => el.addEventListener("click", e => {
+      const r = el.getBoundingClientRect();
+      hearts(e.clientX || r.x + r.width / 2, e.clientY || r.y + r.height / 2);
+    }));
+    function boing(el) { el.classList.remove("boing"); void el.offsetWidth; el.classList.add("boing"); }
+
+    let timer;
+    function toast(text, linkText, url) {
+      const t = $("toast"); t.textContent = text;
+      if (url) {
+        const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = linkText;
+        t.append(document.createElement("br"), a);
+      }
+      t.classList.add("on"); clearTimeout(timer);
+      timer = setTimeout(() => t.classList.remove("on"), url ? 9000 : 4000);
+    }
+
+    /* Descarga nativa del video: sin cargarlo en memoria */
+    const dl = $("dl");
+    const videoURL = new URL(CONFIG.videoUrl, location.href);
+    const external = videoURL.origin !== location.origin;
+    dl.href = videoURL.href; dl.download = CONFIG.downloadFileName;
+    if (external) { dl.target = "_blank"; dl.rel = "noopener"; }
+    let locked = false, missing = false;
+    if (!external && location.protocol.startsWith("http")) {
+      fetch(videoURL, { method: "HEAD" }).then(r => missing = r.status === 404).catch(() => { });
+    }
+    dl.addEventListener("click", e => {
+      if (locked) { e.preventDefault(); return; }
+      if (missing) { e.preventDefault(); toast("El video aún no está disponible. Vuelve a intentarlo más tarde."); return; }
+      locked = true; setTimeout(() => locked = false, 4000);
+      boing(dl); confetti(dl);
+      toast("Tu recuerdo está en camino", "Si no se descarga, abre el video aquí", videoURL.href);
+    });
+
+    /* Compartir: el archivo se prepara antes del toque */
+    const share = $("share"), save = $("save"), modal = $("modal");
+    let file = null, sharing = false;
+    async function load(url) {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(r.status);
+      const b = await r.blob();
+      if (!b.type.startsWith("image/")) throw new Error("No es imagen");
+      return new File([b], CONFIG.statusFileName, { type: b.type });
+    }
+    (async () => {
+      for (const url of [CONFIG.statusPhotoUrl, CONFIG.groupPhotoUrl].filter(Boolean)) {
+        try {
+          file = await load(url);
+          save.href = URL.createObjectURL(file);
+          break;
+        } catch (e) { save.href = url; }
+      }
+      save.download = CONFIG.statusFileName;
+      share.disabled = false;
+    })();
+
+    function openModal() {
+      if (modal.showModal) modal.showModal();
+      else toast("Guarda la foto y súbela a “Mi estado”.", "Abrir la fotografía", save.href);
+    }
+    share.addEventListener("click", () => {
+      if (sharing) return;
+      boing(share); confetti(share);
+      const r = share.getBoundingClientRect(); hearts(r.x + r.width / 2, r.y);
+      if (!file || !navigator.share || !navigator.canShare?.({ files: [file] })) return openModal();
+      sharing = true;
+      navigator.share({ files: [file] })
+        .catch(e => { if (e.name !== "AbortError") openModal(); })
+        .finally(() => sharing = false);
+    });
+    $("close").onclick = () => modal.close();
+    save.addEventListener("click", e => {
+      if (!file) { e.preventDefault(); toast("La fotografía aún no está disponible."); }
+    });
+
+    /* Aparición al desplazar y profundidad sutil */
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && x.target.classList.add("on")));
+      document.querySelectorAll(".rv").forEach(el => io.observe(el));
+    } else document.querySelectorAll(".rv").forEach(el => el.classList.add("on"));
+    if (!calm) addEventListener("scroll", () => {
+      document.querySelector(".bg").style.transform = `translateY(${-Math.min(scrollY * .04, 30)}px)`;
+    }, { passive: true });
+  </script>
+</body>
+
+</html>
